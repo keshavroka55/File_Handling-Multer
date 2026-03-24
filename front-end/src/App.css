@@ -1,0 +1,246 @@
+/* ============================================
+   App.css — Global Styles
+   ============================================
+   Using CSS custom properties (variables) for
+   easy theming. Change colors in one place!
+*/
+
+/* ── CSS Variables (Theme) ── */
+:root {
+  --bg:          #0f1117;
+  --bg-card:     #1a1d2e;
+  --bg-hover:    #22263a;
+  --border:      #2e3350;
+  --accent:      #6c63ff;
+  --accent-hover:#5a52e0;
+  --success:     #22c55e;
+  --error:       #ef4444;
+  --text:        #e2e8f0;
+  --text-muted:  #8892b0;
+  --radius:      12px;
+  --shadow:      0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color:      var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* ── App Layout ── */
+.app { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+
+.app-header {
+  text-align:   center;
+  margin-bottom: 40px;
+}
+.app-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.app-header p {
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Stack on small screens */
+@media (max-width: 700px) {
+  .app-main { grid-template-columns: 1fr; }
+}
+
+.upload-column { display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Cards ── */
+.uploader-card,
+.lister-card {
+  background:    var(--bg-card);
+  border:        1px solid var(--border);
+  border-radius: var(--radius);
+  padding:       24px;
+  box-shadow:    var(--shadow);
+}
+
+.uploader-title {
+  font-size:     1.1rem;
+  font-weight:   600;
+  margin-bottom: 16px;
+}
+
+/* ── Drop Zone ── */
+.drop-zone {
+  border:        2px dashed var(--border);
+  border-radius: var(--radius);
+  padding:       28px 16px;
+  text-align:    center;
+  cursor:        pointer;
+  transition:    border-color 0.2s, background 0.2s;
+  min-height:    150px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+}
+.drop-zone:hover,
+.drop-zone.dragging {
+  border-color: var(--accent);
+  background:   rgba(108, 99, 255, 0.06);
+}
+.drop-zone.has-file { border-color: var(--success); }
+
+.drop-zone-placeholder { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.drop-icon   { font-size: 2.5rem; }
+.drop-text   { font-size: 0.95rem; font-weight: 500; }
+.drop-hint   { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ── Preview ── */
+.preview-container { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.preview-image {
+  max-width:     160px;
+  max-height:    160px;
+  border-radius: 8px;
+  object-fit:    cover;
+  border:        2px solid var(--accent);
+}
+.preview-name { font-size: 0.82rem; color: var(--text-muted); word-break: break-all; }
+.preview-size { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ── Buttons ── */
+.button-group { display: flex; gap: 10px; margin-top: 14px; }
+
+.btn {
+  padding:       10px 20px;
+  border:        none;
+  border-radius: 8px;
+  font-size:     0.88rem;
+  font-weight:   600;
+  cursor:        pointer;
+  transition:    opacity 0.15s, transform 0.1s;
+}
+.btn:active:not(:disabled) { transform: scale(0.97); }
+
+.btn-upload {
+  background: var(--accent);
+  color:      #fff;
+  flex:       1;
+}
+.btn-upload:hover:not(:disabled)  { background: var(--accent-hover); }
+.btn-upload:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-clear {
+  background: transparent;
+  color:      var(--text-muted);
+  border:     1px solid var(--border);
+}
+.btn-clear:hover { background: var(--bg-hover); }
+
+.btn-delete {
+  background: transparent;
+  color:      var(--error);
+  border:     1px solid transparent;
+  padding:    6px 10px;
+  font-size:  1rem;
+}
+.btn-delete:hover { background: rgba(239,68,68,0.1); }
+
+.btn-refresh {
+  width:      100%;
+  margin-top: 12px;
+  background: transparent;
+  color:      var(--text-muted);
+  border:     1px solid var(--border);
+}
+.btn-refresh:hover { background: var(--bg-hover); }
+
+/* ── Alerts ── */
+.alert {
+  margin-top:    14px;
+  padding:       12px 16px;
+  border-radius: 8px;
+  font-size:     0.875rem;
+}
+.alert-success { background: rgba(34,197,94,0.1);  border: 1px solid rgba(34,197,94,0.3);  color: #86efac; }
+.alert-error   { background: rgba(239,68,68,0.1);  border: 1px solid rgba(239,68,68,0.3);  color: #fca5a5; }
+.alert-title   { font-weight: 600; margin-bottom: 6px; }
+
+.file-info {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       10px;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+.file-info a { color: var(--accent); text-decoration: none; }
+.file-info a:hover { text-decoration: underline; }
+
+/* ── Tab Group ── */
+.tab-group { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab {
+  padding:       7px 16px;
+  border-radius: 6px;
+  border:        1px solid var(--border);
+  background:    transparent;
+  color:         var(--text-muted);
+  font-size:     0.85rem;
+  cursor:        pointer;
+  transition:    all 0.15s;
+}
+.tab-active,
+.tab:hover {
+  background:  var(--accent);
+  color:       #fff;
+  border-color: var(--accent);
+}
+
+/* ── File List ── */
+.loading-text,
+.empty-text { color: var(--text-muted); font-size: 0.875rem; text-align: center; padding: 20px 0; }
+
+.file-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.file-item {
+  display:        flex;
+  align-items:    center;
+  justify-content: space-between;
+  padding:        10px 12px;
+  border-radius:  8px;
+  border:         1px solid var(--border);
+  background:     var(--bg);
+  transition:     background 0.15s;
+}
+.file-item:hover { background: var(--bg-hover); }
+
+.file-item-info {
+  display:     flex;
+  align-items: center;
+  gap:         12px;
+  overflow:    hidden;
+}
+.file-thumb {
+  width:         40px;
+  height:        40px;
+  object-fit:    cover;
+  border-radius: 6px;
+  border:        1px solid var(--border);
+  flex-shrink:   0;
+}
+.file-item-name {
+  font-size:   0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow:    hidden;
+  text-overflow: ellipsis;
+  max-width:   160px;
+}
+.file-item-size { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
